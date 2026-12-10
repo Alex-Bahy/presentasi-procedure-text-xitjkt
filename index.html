@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning – Procedure Text & Ethical AI | XI TJKT</title>
+<style>
+:root{
+  --bg:#07111f;--panel:#101f33;--panel2:#142941;--line:rgba(255,255,255,.13);
+  --text:#f4f7fb;--muted:#b6c5d8;--cyan:#53d7e8;--blue:#6c9cff;--lime:#b7ef78;
+  --gold:#ffd166;--shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+font-family:Inter,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(circle at 85% 15%,rgba(83,215,232,.13),transparent 28%),
+radial-gradient(circle at 10% 90%,rgba(108,156,255,.13),transparent 30%),
+linear-gradient(135deg,#07111f,#0a1728 55%,#0b1c2e)}
+.deck{height:100%;width:100%;position:relative}
+.slide{display:none;position:absolute;inset:0;padding:clamp(24px,5vw,72px) clamp(24px,7vw,100px) 105px;
+overflow-y:auto;animation:fade .35s ease}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:clamp(11px,1.1vw,14px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02;letter-spacing:-.045em;margin:0 0 22px;max-width:1000px}
+h2{font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.035em;margin:0 0 24px}
+h3{font-size:clamp(18px,2vw,25px);margin:0 0 12px;color:var(--cyan)}
+p{font-size:clamp(16px,1.65vw,21px);line-height:1.55;color:var(--muted);margin:8px 0}
+.lead{font-size:clamp(19px,2.2vw,29px);max-width:850px;color:#dce8f5;line-height:1.45}
+.accent{color:var(--cyan)}.lime{color:var(--lime)}.gold{color:var(--gold)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:#dbe8f5;background:rgba(255,255,255,.04);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(20,41,65,.95),rgba(13,29,48,.92));border:1px solid var(--line);border-radius:20px;padding:clamp(17px,2.2vw,27px);box-shadow:var(--shadow)}
+.card p{font-size:clamp(14px,1.35vw,18px)}
+.card ul,.card ol{padding-left:22px;margin:10px 0;color:#e7eef7}
+li{font-size:clamp(14px,1.35vw,18px);line-height:1.5;margin:7px 0}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lang{border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.lang .label{font-size:11px;letter-spacing:.15em;font-weight:800;color:var(--cyan);margin-bottom:8px}
+.lang.id .label{color:var(--lime)}
+.lang p{font-size:clamp(14px,1.35vw,18px);margin:0;color:#e1eaf4}
+.big-number{font-size:clamp(42px,5vw,68px);font-weight:900;color:var(--cyan);line-height:1}
+.pill{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(83,215,232,.12);color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.word{font-size:clamp(17px,1.8vw,24px);font-weight:800;color:white}
+.translation{color:var(--muted);font-size:14px;margin-top:4px}
+.steps{display:grid;gap:12px;margin-top:16px}
+.step{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;padding:15px 17px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:15px}
+.step .n{width:38px;height:38px;border-radius:12px;background:rgba(83,215,232,.14);color:var(--cyan);display:grid;place-items:center;font-weight:900}
+.step strong{font-size:clamp(15px,1.5vw,19px)}
+.step small{display:block;color:var(--muted);font-size:clamp(13px,1.2vw,16px);margin-top:4px;line-height:1.45}
+.quote{font-size:clamp(20px,2.5vw,32px);line-height:1.4;color:#fff;border-left:4px solid var(--cyan);padding:8px 0 8px 22px;margin:18px 0}
+.footer{position:fixed;left:0;right:0;bottom:0;padding:16px clamp(20px,5vw,70px);display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,transparent,rgba(4,11,20,.96) 30%)}
+.progress-wrap{height:4px;background:rgba(255,255,255,.14);flex:1;border-radius:10px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s}
+.counter{font-size:13px;color:var(--muted);min-width:58px;text-align:center}
+.controls{display:flex;gap:8px}
+button{border:1px solid var(--line);background:#142941;color:white;border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--cyan);background:#1b3857}
+button.primary{background:var(--cyan);color:#07111f;border-color:var(--cyan)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.hint{font-size:12px;color:#8fa3bb;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.visual{min-height:260px;border:1px solid var(--line);border-radius:24px;background:
+linear-gradient(145deg,rgba(83,215,232,.13),rgba(108,156,255,.08)),
+repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.025) 18px 19px);
+display:flex;align-items:center;justify-content:center;padding:28px;text-align:center}
+.visual .symbol{font-size:clamp(70px,10vw,130px);filter:drop-shadow(0 10px 25px rgba(83,215,232,.2))}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:clamp(13px,1.25vw,17px)}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left}
+th{color:var(--cyan);font-size:.9em}
+td{color:#e4edf7}
+.small-note{font-size:13px;color:#8fa3bb}
+@media(max-width:760px){
+ .slide{padding:26px 20px 100px;justify-content:flex-start!important}
+ .grid,.grid.three,.bilingual,.two-col{grid-template-columns:1fr}
+ .visual{min-height:140px}.visual .symbol{font-size:65px}
+ .hint{display:none}.footer{gap:8px}.controls button{padding:9px 11px}
+}
+@media print{
+ html,body{height:auto;overflow:visible;background:white;color:#111}
+ body:before,.footer{display:none!important}
+ .slide{display:flex!important;position:relative;min-height:100vh;page-break-after:always;background:#07111f!important;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide active">
+ <div class="eyebrow">English Learning • Grade XI • TJKT</div>
+ <div class="two-col">
+  <div>
+   <div class="tag">LESSON PRESENTATION <span class="accent">/</span> BILINGUAL</div>
+   <h1 style="margin-top:22px">PROCEDURE TEXT <span class="accent">&</span><br>ETHICAL AI</h1>
+   <p class="lead">Standard Operating Procedures for Technical Networks and AI-Based Digital Promotion for Local MSMEs.</p>
+   <p>Standar Operasional Prosedur untuk Jaringan Teknik dan Promosi Digital UMKM Lokal Berbasis AI.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+    <span class="tag">XI TJKT</span><span class="tag">English & Indonesian</span><span class="tag">Technology • Creativity • Ethics</span>
+   </div>
+  </div>
+  <div class="visual"><div><div class="symbol">⌘</div><h3>LANGUAGE MEETS TECHNOLOGY</h3><p>Learn it. Apply it. Share it.</p></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">01 • Learning Goals</div>
+ <h2>What will we learn today?<br><span class="accent">Apa yang akan kita pelajari?</span></h2>
+ <div class="grid three">
+  <div class="card"><div class="big-number">01</div><h3>Identify</h3><p>Identify the structure and language features of an SOP text.</p><p class="lime">Mengidentifikasi struktur dan ciri kebahasaan teks SOP.</p></div>
+  <div class="card"><div class="big-number">02</div><h3>Explain</h3><p>Explain SOP steps in English in a clear sequence.</p><p class="lime">Menjelaskan langkah-langkah SOP dalam bahasa Inggris secara runtut.</p></div>
+  <div class="card"><div class="big-number">03</div><h3>Create & Present</h3><p>Write and demonstrate a simple SOP using AI ethically.</p><p class="lime">Menyusun dan mendemonstrasikan SOP sederhana dengan penggunaan AI yang etis.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">02 • Opening Question</div>
+ <h2>Think about your role as a TJKT student.</h2>
+ <div class="quote">“As TJKT students who master computers and networks, how can we write an English SOP to create high-quality promotional content for our local businesses using generative AI safely and ethically?”</div>
+ <div class="bilingual">
+  <div class="lang"><div class="label">ENGLISH</div><p>How can we use our computer and network skills to help local businesses promote their products to a wider audience?</p></div>
+  <div class="lang id"><div class="label">BAHASA INDONESIA</div><p>Bagaimana kita menggunakan keterampilan komputer dan jaringan untuk membantu usaha lokal mempromosikan produk mereka kepada masyarakat yang lebih luas?</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">03 • Key Concept</div>
+ <h2>What is a Procedure Text / SOP?</h2>
+ <div class="bilingual">
+  <div class="lang"><div class="label">ENGLISH</div><p>A Standard Operating Procedure (SOP) is a specialized type of Procedure Text. It provides established, step-by-step instructions to help workers carry out routine operations.</p></div>
+  <div class="lang id"><div class="label">BAHASA INDONESIA</div><p>Standard Operating Procedure (SOP) adalah jenis khusus teks prosedur. SOP memberikan instruksi langkah demi langkah agar pekerjaan rutin dapat dilakukan dengan benar.</p></div>
+ </div>
+ <div class="grid three">
+  <div class="card"><h3>Consistency</h3><p>Consistent work results.</p><p class="lime">Hasil kerja yang konsisten.</p></div>
+  <div class="card"><h3>Safety</h3><p>Safer work processes.</p><p class="lime">Proses kerja lebih aman.</p></div>
+  <div class="card"><h3>Quality Control</h3><p>Better performance and quality.</p><p class="lime">Kinerja dan mutu lebih baik.</p></div>
+ </div>
+ <p class="small-note">In TJKT and IT, SOPs support technical work, troubleshooting, and communication.</p>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">04 • Generic Structure</div>
+ <h2>Three parts of an SOP text</h2>
+ <div class="grid three">
+  <div class="card"><div class="pill">Part 1</div><h3 style="margin-top:14px">Goal / Aim</h3><p>States the objective of the procedure.</p><p class="lime">Menjelaskan tujuan yang ingin dicapai.</p><p><strong>Example:</strong><br>How to Create an AI-Assisted Digital Promotion Banner for Maluku Tengah Local Culinary.</p></div>
+  <div class="card"><div class="pill">Part 2</div><h3 style="margin-top:14px">Tools / Materials</h3><p>Lists the tools, materials, and equipment needed.</p><p class="lime">Menyebutkan alat, bahan, dan perangkat yang diperlukan.</p><p><strong>Examples:</strong><br>Computer, internet connection, AI text generator, online graphic editor.</p></div>
+  <div class="card"><div class="pill">Part 3</div><h3 style="margin-top:14px">Steps</h3><p>Explains actions in the correct order.</p><p class="lime">Menjelaskan tindakan secara berurutan.</p><p><strong>Example:</strong><br>First, collect product information. Next, open the AI tool.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">05 • Language Features</div>
+ <h2>How do we write instructions?</h2>
+ <div class="grid">
+  <div class="card"><h3>Imperative Sentences</h3><p>Use the base form of a verb to give instructions.</p><p class="lime">Gunakan kata kerja bentuk dasar untuk memberi instruksi.</p><table><tr><th>English</th><th>Indonesia</th></tr><tr><td>Open the browser.</td><td>Buka browser.</td></tr><tr><td>Connect the cable.</td><td>Hubungkan kabel.</td></tr><tr><td>Verify the information.</td><td>Periksa informasi.</td></tr><tr><td>Save the file.</td><td>Simpan file.</td></tr></table></div>
+  <div class="card"><h3>Action Verbs</h3><p>Words that show an action.</p><p class="lime">Kata-kata yang menunjukkan tindakan.</p><table><tr><th>English</th><th>Indonesia</th></tr><tr><td>Configure</td><td>Mengonfigurasi</td></tr><tr><td>Generate</td><td>Menghasilkan</td></tr><tr><td>Verify</td><td>Memverifikasi</td></tr><tr><td>Proofread</td><td>Mengoreksi teks</td></tr><tr><td>Finalize</td><td>Menyelesaikan</td></tr></table></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">06 • Sequence Connectors</div>
+ <h2>Put the steps in order.</h2>
+ <p class="lead">Sequence connectors help readers understand the order of instructions.</p>
+ <p>Kata penghubung urutan membantu pembaca memahami urutan instruksi.</p>
+ <div class="grid three">
+  <div class="card"><h3>Beginning</h3><div class="word">First / Firstly</div><div class="translation">Pertama / Pertama-tama</div></div>
+  <div class="card"><h3>Middle</h3><div class="word">Next / Then</div><div class="translation">Selanjutnya / Kemudian</div></div>
+  <div class="card"><h3>Following</h3><div class="word">After that</div><div class="translation">Setelah itu</div></div>
+  <div class="card"><h3>Order</h3><div class="word">Subsequently</div><div class="translation">Berikutnya</div></div>
+  <div class="card"><h3>Ending</h3><div class="word">Finally</div><div class="translation">Terakhir</div></div>
+  <div class="card"><h3>Remember</h3><p>Use connectors to make the procedure clear and systematic.</p><p class="lime">Gunakan kata penghubung agar prosedur jelas dan sistematis.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">07 • AI Literacy</div>
+ <h2>What is Generative AI?</h2>
+ <div class="two-col">
+  <div>
+   <div class="bilingual">
+    <div class="lang"><div class="label">ENGLISH</div><p>Generative AI tools can help create text, images, ideas, and digital content.</p></div>
+    <div class="lang id"><div class="label">INDONESIA</div><p>Alat AI generatif dapat membantu membuat teks, gambar, ide, dan konten digital.</p></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h3>AI Text Generator</h3><p>ChatGPT • Gemini</p></div>
+    <div class="card"><h3>Online Graphic Editor</h3><p>Canva and other design tools</p></div>
+   </div>
+  </div>
+  <div class="visual"><div><div class="symbol">✦</div><h3>HUMAN + AI</h3><p>AI supports creativity. Humans check and decide.</p></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">08 • Prompt Engineering</div>
+ <h2>Write a clear prompt.</h2>
+ <div class="bilingual">
+  <div class="lang"><div class="label">ENGLISH</div><p>Prompt Engineering is the process of writing clear and specific instructions to get the desired results from an AI tool.</p></div>
+  <div class="lang id"><div class="label">BAHASA INDONESIA</div><p>Prompt Engineering adalah proses menulis instruksi yang jelas dan spesifik untuk memperoleh hasil yang diinginkan dari alat AI.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="pill">Prompt Example</div>
+  <p style="color:#fff;font-size:clamp(17px,1.8vw,23px);margin-top:14px">“Write an engaging promotional paragraph in English highlighting the natural nutmeg flavor of Banda Island.”</p>
+  <p class="lime">“Tulislah paragraf promosi yang menarik dalam bahasa Inggris dengan menonjolkan cita rasa pala alami dari Pulau Banda.”</p>
+ </div>
+ <div class="grid three">
+  <div class="card"><h3>Be Clear</h3><p>Give clear instructions.</p><p class="lime">Berikan instruksi yang jelas.</p></div>
+  <div class="card"><h3>Be Specific</h3><p>Include relevant details.</p><p class="lime">Sertakan detail yang relevan.</p></div>
+  <div class="card"><h3>Review</h3><p>Check the AI output.</p><p class="lime">Periksa hasil dari AI.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">09 • Digital Ethics</div>
+ <h2>Use AI safely and ethically.</h2>
+ <p class="lead">AI can support creativity, but people are responsible for the final content.</p>
+ <p>AI dapat mendukung kreativitas, tetapi manusia tetap bertanggung jawab atas konten akhir.</p>
+ <div class="grid">
+  <div class="card"><h3 class="lime">DO</h3><ul><li>Use authentic product information.</li><li>Use genuine product photos.</li><li>Check facts and language.</li><li>Be transparent about AI use.</li><li>Respect creators and copyright.</li></ul></div>
+  <div class="card"><h3 class="gold">DON'T</h3><ul><li>Do not create misleading product claims.</li><li>Do not manipulate product photos to deceive buyers.</li><li>Do not copy other creators' work.</li><li>Do not publish unchecked AI output.</li></ul></div>
+ </div>
+ <p class="small-note">Local examples in the learning material include Halua Kenari and Roti Kering Masohi.</p>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">10 • Local Context</div>
+ <h2>Promote local products to the world.</h2>
+ <div class="two-col">
+  <div>
+   <p class="lead">Local culinary and handicraft products can reach a wider market with clear information and responsible digital promotion.</p>
+   <p>Produk kuliner dan kerajinan lokal dapat menjangkau pasar yang lebih luas melalui informasi yang jelas dan promosi digital yang bertanggung jawab.</p>
+   <div class="card" style="margin-top:18px"><h3>Examples from Maluku Tengah</h3><ul><li>Halua Kenari</li><li>Roti Kering Masohi</li><li>Sagu Tumbuk</li><li>Local shell and pearl handicrafts</li></ul></div>
+  </div>
+  <div class="visual"><div><div class="symbol">🌍</div><h3>LOCAL TO GLOBAL</h3><p>Authentic stories. Accurate details. Ethical promotion.</p></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">11 • Model SOP Text</div>
+ <h2>Generating Ethical Digital Flyers for Local SMEs</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Goal / Tujuan</h3>
+   <p>To create an attractive and responsible digital promotional flyer for a local product.</p>
+   <p class="lime">Membuat flyer promosi digital yang menarik dan bertanggung jawab untuk produk lokal.</p>
+   <h3 style="margin-top:20px">Tools / Alat</h3>
+   <ul><li>Computer terminal</li><li>Internet connection</li><li>AI text generator</li><li>Online graphic editor</li></ul>
+  </div>
+  <div class="card">
+   <h3>Steps / Langkah-langkah</h3>
+   <div class="steps">
+    <div class="step"><div class="n">1</div><div><strong>First, collect authentic product specifications, pricing, and genuine raw photos.</strong><small>Pertama, kumpulkan spesifikasi produk, harga, dan foto asli produk.</small></div></div>
+    <div class="step"><div class="n">2</div><div><strong>Next, open your AI tool and input a detailed prompt.</strong><small>Selanjutnya, buka alat AI dan masukkan prompt yang terperinci.</small></div></div>
+    <div class="step"><div class="n">3</div><div><strong>Construct a clear SOP using imperative verbs and sequence connectors.</strong><small>Susun SOP yang jelas dengan kata kerja perintah dan penghubung urutan.</small></div></div>
+    <div class="step"><div class="n">4</div><div><strong>Check the output. Avoid misleading claims and respect copyright.</strong><small>Periksa hasilnya. Hindari klaim menyesatkan dan hormati hak cipta.</small></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">12 • Group Activity</div>
+ <h2>Now, it is your turn!</h2>
+ <p class="lead">Work in groups to create a simple SOP for ethical AI-based promotion or a technical network procedure.</p>
+ <p>Bekerjalah dalam kelompok untuk membuat SOP sederhana tentang promosi berbasis AI yang etis atau prosedur teknis jaringan.</p>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><div><strong>Choose a local MSME product or a relevant network task.</strong><small>Pilih produk UMKM lokal atau tugas jaringan yang relevan.</small></div></div>
+  <div class="step"><div class="n">2</div><div><strong>Define the goal and list the tools.</strong><small>Tentukan tujuan dan daftar alat yang dibutuhkan.</small></div></div>
+  <div class="step"><div class="n">3</div><div><strong>Write the steps in English using imperative verbs and sequence connectors.</strong><small>Tulis langkah-langkah dalam bahasa Inggris menggunakan kata kerja perintah dan penghubung urutan.</small></div></div>
+  <div class="step"><div class="n">4</div><div><strong>Use AI ethically. Check facts and proofread the result.</strong><small>Gunakan AI secara etis. Periksa fakta dan koreksi hasilnya.</small></div></div>
+  <div class="step"><div class="n">5</div><div><strong>Prepare to demonstrate your SOP to the class.</strong><small>Persiapkan demonstrasi SOP di depan kelas.</small></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">13 • Presentation & Assessment</div>
+ <h2>Show what your group has learned.</h2>
+ <div class="grid">
+  <div class="card"><h3>Presentation</h3><ul><li>Two representatives present the SOP.</li><li>Read and explain the steps in English.</li><li>Show the validated promotional design, if created.</li><li>Other groups give peer feedback.</li></ul><p class="lime">Dua perwakilan mempresentasikan SOP, menjelaskan langkah dalam bahasa Inggris, menunjukkan desain yang telah divalidasi, dan kelompok lain memberi umpan balik.</p></div>
+  <div class="card"><h3>Assessment Criteria</h3><table><tr><th>Criteria</th><th>Penilaian</th></tr><tr><td>Content</td><td>Kelengkapan isi</td></tr><tr><td>Structure</td><td>Goal, Tools, Steps</td></tr><tr><td>Grammar</td><td>Tata bahasa</td></tr><tr><td>Vocabulary</td><td>Kosakata</td></tr><tr><td>Pronunciation</td><td>Pengucapan</td></tr><tr><td>AI Ethics</td><td>Etika penggunaan AI</td></tr></table></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">14 • Reflection</div>
+ <h2>Think back on today's lesson.</h2>
+ <div class="steps">
+  <div class="step"><div class="n">?</div><div><strong>What did we master?</strong><small>Apa yang sudah kita kuasai?</small></div></div>
+  <div class="step"><div class="n">?</div><div><strong>What challenges did we face in speaking English?</strong><small>Tantangan apa yang kita hadapi saat berbicara bahasa Inggris?</small></div></div>
+  <div class="step"><div class="n">?</div><div><strong>Why is ethical AI vital for local businesses?</strong><small>Mengapa penggunaan AI secara etis penting bagi usaha lokal?</small></div></div>
+ </div>
+ <div class="card" style="margin-top:20px"><h3>Next Lesson</h3><p>Wireless router configuration and creating an English tutorial video.</p><p class="lime">Konfigurasi wireless router dan pembuatan video tutorial berbahasa Inggris.</p></div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">15 • Key Takeaways</div>
+ <h2>Remember these six things.</h2>
+ <div class="grid">
+  <div class="card"><h3>01 • Procedure Text</h3><p>Explains how to do something.</p><p class="lime">Menjelaskan cara melakukan sesuatu.</p></div>
+  <div class="card"><h3>02 • SOP</h3><p>Provides clear, systematic instructions.</p><p class="lime">Memberikan instruksi yang jelas dan sistematis.</p></div>
+  <div class="card"><h3>03 • Structure</h3><p>Goal, Tools / Materials, Steps.</p><p class="lime">Tujuan, Alat / Bahan, Langkah-langkah.</p></div>
+  <div class="card"><h3>04 • Language</h3><p>Imperatives, action verbs, sequence connectors.</p><p class="lime">Kalimat perintah, kata kerja tindakan, penghubung urutan.</p></div>
+  <div class="card"><h3>05 • AI</h3><p>Can support digital content creation.</p><p class="lime">Dapat membantu pembuatan konten digital.</p></div>
+  <div class="card"><h3>06 • Ethics</h3><p>Check facts, be authentic, respect copyright.</p><p class="lime">Periksa fakta, jaga keaslian, hormati hak cipta.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">Thank You • Terima Kasih</div>
+ <h1>LEARN ENGLISH.<br><span class="accent">MASTER TECHNOLOGY.</span></h1>
+ <h2 class="lime">Promote Local Products to the World!</h2>
+ <p class="lead">Belajar Bahasa Inggris, kuasai teknologi, dan promosikan produk lokal ke dunia.</p>
+ <div style="margin-top:28px"><span class="tag">XI TJKT • PROCEDURE TEXT • ETHICAL AI</span></div>
+</section>
+
+</div>
+<div class="footer">
+ <button id="prev" aria-label="Previous slide">← Prev</button>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="counter" id="counter">01 / 16</div>
+ <span class="hint">← → navigate • F fullscreen</span>
+ <div class="controls"><button id="full">⛶ Full screen</button><button class="primary" id="next">Next →</button></div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+const progress=document.getElementById('progress');
+const counter=document.getElementById('counter');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+function showSlide(n){
+ current=Math.max(0,Math.min(n,slides.length-1));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ progress.style.width=((current+1)/slides.length*100)+'%';
+ counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ prev.disabled=current===0;next.disabled=current===slides.length-1;
+}
+function go(delta){showSlide(current+delta)}
+prev.addEventListener('click',()=>go(-1));
+next.addEventListener('click',()=>go(1));
+document.getElementById('full').addEventListener('click',async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}
+});
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+ if(e.key==='Home')showSlide(0);
+ if(e.key==='End')showSlide(slides.length-1);
+ if(e.key.toLowerCase()==='f')document.getElementById('full').click();
+});
+let touchX=null;
+document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;
+ if(Math.abs(dx)>60)go(dx<0?1:-1);touchX=null;
+},{passive:true});
+showSlide(0);
+</script>
+</body>
+</html>
